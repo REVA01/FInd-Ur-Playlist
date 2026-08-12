@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import SpotifyLogin from "../Login/SpotifyLogin";
 
 export default function Navigation() {
   const navRef = useRef<HTMLElement>(null);
