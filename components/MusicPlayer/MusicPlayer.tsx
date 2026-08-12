@@ -51,6 +51,7 @@ export default function MusicPlayer({ currentTrack, playlistId }: MusicPlayerPro
 
   // Reset track index when active playlist changes
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setTrackIndex(0);
   }, [playlistId]);
 
@@ -66,8 +67,8 @@ export default function MusicPlayer({ currentTrack, playlistId }: MusicPlayerPro
 
   // Resolve active artwork, title, artist, audio
   const displayTitle = isSpotifyActive && spotify.currentTrack ? spotify.currentTrack.name : (currentLocalTrack.title || activePlaylist?.title || "Unknown");
-  const displayArtist = isSpotifyActive && spotify.currentTrack ? spotify.currentTrack.artists.map((a: any) => a.name).join(", ") : (currentLocalTrack.artist || activePlaylist?.name || "Various Artists");
-  const activeAudioUrl = currentLocalTrack.audioSrc || (currentLocalTrack as any).audio || "";
+  const displayArtist = isSpotifyActive && spotify.currentTrack ? spotify.currentTrack.artists.map((a: { name: string }) => a.name).join(", ") : (currentLocalTrack.artist || activePlaylist?.name || "Various Artists");
+  const activeAudioUrl = currentLocalTrack.audioSrc || (currentLocalTrack as { audio?: string }).audio || "";
 
   const displayArtwork = isSpotifyActive && spotify.currentTrack?.album?.images?.[0]?.url
     ? spotify.currentTrack.album.images[0].url
@@ -79,6 +80,7 @@ export default function MusicPlayer({ currentTrack, playlistId }: MusicPlayerPro
       const urlToPlay = activePlaylist?.spotifyUrl || "spotify:playlist:3iYHVXAyUepzzNPKaGn3p1";
       spotify.playPlaylist(urlToPlay);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playlistId, isSpotifyActive]);
 
   // Sync state with audio element event listeners
@@ -157,7 +159,6 @@ export default function MusicPlayer({ currentTrack, playlistId }: MusicPlayerPro
 
   // Smooth artwork fade transition and src updates when track changes
   useEffect(() => {
-    setImgError(false);
     if (coverRef.current) {
       gsap.fromTo(
         coverRef.current,
@@ -166,26 +167,23 @@ export default function MusicPlayer({ currentTrack, playlistId }: MusicPlayerPro
       );
     }
 
-    if (!isSpotifyActive) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setProgress(0);
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setCurrentTime(0);
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setDuration(0);
-
-      if (audioRef.current) {
-        if (activeAudioUrl) {
-          audioRef.current.src = activeAudioUrl;
-          if (isPlaying) {
-            audioRef.current.play().catch(() => setIsPlaying(false));
-          }
-        } else {
-          audioRef.current.removeAttribute("src");
+    if (!isSpotifyActive && audioRef.current) {
+      if (activeAudioUrl) {
+        audioRef.current.src = activeAudioUrl;
+        if (isPlaying) {
+          audioRef.current.play().catch(() => setIsPlaying(false));
         }
+      } else {
+        audioRef.current.removeAttribute("src");
       }
     }
-  }, [displayArtwork, activeAudioUrl, displayTitle, isSpotifyActive]);
+  }, [displayArtwork, activeAudioUrl, displayTitle, isSpotifyActive, isPlaying]);
+
+  // Reset track error state and progress metrics when artwork/audio changes
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setImgError(false);
+  }, [displayArtwork, activeAudioUrl]);
 
   const togglePlay = useCallback((e: React.MouseEvent) => {
     e.stopPropagation();

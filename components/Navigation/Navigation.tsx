@@ -12,7 +12,6 @@ export default function Navigation() {
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setNow(new Date());
     const interval = setInterval(() => {
       setNow(new Date());

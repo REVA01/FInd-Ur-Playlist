@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useCallback, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 
 interface AmbientBackgroundProps {
@@ -14,8 +14,6 @@ export default function AmbientBackground({
 }: AmbientBackgroundProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const imagesRef = useRef<Map<string, HTMLDivElement>>(new Map());
-  const parallaxRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
-  const rafRef = useRef<number | null>(null);
   const [loadedImages, setLoadedImages] = useState<Set<string>>(new Set());
 
   // Preload all images
