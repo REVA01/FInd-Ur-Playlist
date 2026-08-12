@@ -1,108 +1,64 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useSession } from 'next-auth/react';
 
-export interface SpotifyTrack {
-  id: string;
-  name: string;
-  artists: { name: string }[];
-  album: {
-    name: string;
-    images: { url: string }[];
-  };
-}
-
-export interface SpotifyPlayerState {
-  paused: boolean;
-  position: number;
-  duration: number;
-  track_window: {
-    current_track: SpotifyTrack;
-  };
-}
-
-export interface SpotifyPlayerInstance {
-  addListener: (event: string, callback: (data: unknown) => void) => void;
-  connect: () => Promise<boolean>;
-  disconnect: () => void;
-  togglePlay: () => Promise<void>;
-  nextTrack: () => Promise<void>;
-  previousTrack: () => Promise<void>;
-  seek: (positionMs: number) => Promise<void>;
-}
-
-declare global {
-  interface Window {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    Spotify?: any;
-    onSpotifyWebPlaybackSDKReady?: () => void;
-  }
-}
-
 export function useSpotifyPlayer() {
   const { data: session } = useSession();
-  const [player, setPlayer] = useState<SpotifyPlayerInstance | null>(null);
+  const [player, setPlayer] = useState<any>(null);
   const [deviceId, setDeviceId] = useState<string | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [currentTrack, setCurrentTrack] = useState<SpotifyTrack | null>(null);
+  const [currentTrack, setCurrentTrack] = useState<any>(null);
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(0);
 
-  const accessToken = (session as { accessToken?: string })?.accessToken;
-
   useEffect(() => {
-    if (!accessToken) return;
+    const token = (session as any)?.accessToken;
+    if (!token) return;
 
     const setupPlayer = () => {
-      if (!window.Spotify) return;
+      if (!(window as any).Spotify) return;
 
-      const spotifyPlayer: SpotifyPlayerInstance = new window.Spotify.Player({
+      const spotifyPlayer = new (window as any).Spotify.Player({
         name: 'Find Your Playlist Web Player',
-        getOAuthToken: (cb: (token: string) => void) => { cb(accessToken); },
+        getOAuthToken: (cb: any) => { cb(token); },
         volume: 0.8
       });
 
       setPlayer(spotifyPlayer);
 
-      spotifyPlayer.addListener('initialization_error', (data: unknown) => {
-        const err = data as { message: string };
-        console.error('Spotify SDK Initialization Error:', err.message);
+      spotifyPlayer.addListener('initialization_error', ({ message }: any) => {
+        console.error('Spotify SDK Initialization Error:', message);
       });
-      spotifyPlayer.addListener('authentication_error', (data: unknown) => {
-        const err = data as { message: string };
-        console.error('Spotify SDK Authentication Error:', err.message);
+      spotifyPlayer.addListener('authentication_error', ({ message }: any) => {
+        console.error('Spotify SDK Authentication Error:', message);
       });
-      spotifyPlayer.addListener('account_error', (data: unknown) => {
-        const err = data as { message: string };
-        console.error('Spotify SDK Account Error (Premium required):', err.message);
+      spotifyPlayer.addListener('account_error', ({ message }: any) => {
+        console.error('Spotify SDK Account Error (Premium required):', message);
       });
-      spotifyPlayer.addListener('playback_error', (data: unknown) => {
-        const err = data as { message: string };
-        console.error('Spotify SDK Playback Error:', err.message);
+      spotifyPlayer.addListener('playback_error', ({ message }: any) => {
+        console.error('Spotify SDK Playback Error:', message);
       });
 
-      spotifyPlayer.addListener('ready', (data: unknown) => {
-        const readyData = data as { device_id: string };
-        console.log('Ready with Device ID', readyData.device_id);
-        setDeviceId(readyData.device_id);
+      spotifyPlayer.addListener('ready', ({ device_id }: any) => {
+        console.log('Ready with Device ID', device_id);
+        setDeviceId(device_id);
 
+        // Transfer playback to this Web Player device
         fetch('https://api.spotify.com/v1/me/player', {
           method: 'PUT',
-          body: JSON.stringify({ device_ids: [readyData.device_id], play: false }),
+          body: JSON.stringify({ device_ids: [device_id], play: false }),
           headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${accessToken}`
+            'Authorization': `Bearer ${token}`
           }
         }).catch(err => console.error('Error transferring playback:', err));
       });
 
-      spotifyPlayer.addListener('not_ready', (data: unknown) => {
-        const notReadyData = data as { device_id: string };
-        console.log('Device ID has gone offline', notReadyData.device_id);
+      spotifyPlayer.addListener('not_ready', ({ device_id }: any) => {
+        console.log('Device ID has gone offline', device_id);
         setDeviceId(null);
       });
 
-      spotifyPlayer.addListener('player_state_changed', (data: unknown) => {
-        const state = data as SpotifyPlayerState | null;
+      spotifyPlayer.addListener('player_state_changed', (state: any) => {
         if (!state) return;
         setIsPlaying(!state.paused);
         setCurrentTrack(state.track_window.current_track);
@@ -113,10 +69,10 @@ export function useSpotifyPlayer() {
       spotifyPlayer.connect();
     };
 
-    if (window.Spotify) {
+    if ((window as any).Spotify) {
       setupPlayer();
     } else {
-      window.onSpotifyWebPlaybackSDKReady = setupPlayer;
+      (window as any).onSpotifyWebPlaybackSDKReady = setupPlayer;
       if (!document.getElementById("spotify-player-sdk")) {
         const script = document.createElement("script");
         script.id = "spotify-player-sdk";
@@ -131,7 +87,7 @@ export function useSpotifyPlayer() {
         player.disconnect();
       }
     };
-  }, [accessToken, player]);
+  }, [(session as any)?.accessToken]);
 
   const togglePlay = useCallback(() => {
     if (player) {
@@ -158,8 +114,9 @@ export function useSpotifyPlayer() {
   }, [player]);
 
   const playPlaylist = useCallback(async (spotifyUri: string) => {
-    if (!deviceId || !accessToken) {
-      console.log('Cannot play playlist: deviceId or accessToken missing', { deviceId, hasToken: !!accessToken });
+    const token = (session as any)?.accessToken;
+    if (!deviceId || !token) {
+      console.log('Cannot play playlist: deviceId or accessToken missing', { deviceId, hasToken: !!token });
       return;
     }
 
@@ -170,14 +127,14 @@ export function useSpotifyPlayer() {
         uri = `spotify:playlist:${match[1]}`;
       }
     }
-    
+
     try {
       const res = await fetch(`https://api.spotify.com/v1/me/player/play?device_id=${deviceId}`, {
         method: 'PUT',
         body: JSON.stringify({ context_uri: uri }),
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${accessToken}`
+          'Authorization': `Bearer ${token}`
         }
       });
       if (!res.ok) {
@@ -187,7 +144,7 @@ export function useSpotifyPlayer() {
     } catch (err) {
       console.error('Error playing playlist on Spotify:', err);
     }
-  }, [deviceId, accessToken]);
+  }, [deviceId, session]);
 
   return {
     player,

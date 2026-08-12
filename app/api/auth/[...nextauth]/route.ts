@@ -1,14 +1,5 @@
-import NextAuth, { Session } from "next-auth"
-import { JWT } from "next-auth/jwt"
+import NextAuth from "next-auth"
 import SpotifyProvider from "next-auth/providers/spotify"
-
-interface ExtendedSession extends Session {
-  accessToken?: unknown;
-}
-
-interface ExtendedToken extends JWT {
-  accessToken?: unknown;
-}
 
 const handler = NextAuth({
   providers: [
@@ -25,9 +16,9 @@ const handler = NextAuth({
       }
       return token
     },
-    async session({ session, token }) {
-      (session as ExtendedSession).accessToken = (token as ExtendedToken).accessToken;
-      return session;
+    async session({ session, token }: any) {
+      session.accessToken = token.accessToken
+      return session
     }
   }
 })
