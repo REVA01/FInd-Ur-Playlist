@@ -56,9 +56,9 @@ This document provides a comprehensive report of all production deployment testi
 
 ## 3. Code Changes & Restructuring Summary
 
-### 1. `app/api/playlists/route.ts`
-- **Change**: Updated `r2Folder` prefix for `PARTY` playlist from `"PARTY"` to `"Party"`.
-- **Reason**: Fixes S3/R2 prefix case-sensitivity mismatch, successfully connecting all **50 MP3 tracks** in the Party folder.
+### 1. `app/api/playlists/route.ts` & `data/playlists.ts`
+- **Change**: Fixed Cloudflare R2 folder path for `PARTY` playlist from uppercase `/PARTY/` to exact case `/Party/`.
+- **Reason**: Cloudflare R2 bucket URLs are strictly case-sensitive. Correcting `/PARTY/` to `/Party/` resolved 404 HTTP errors, making all **50 MP3 tracks** in the Party playlist play smoothly.
 
 ### 2. `hooks/useSpotifyPlayer.ts`
 - **Change**: Replaced loose `any` types with explicit TypeScript interfaces (`SpotifyTrack`, `SpotifyPlayerState`, `SpotifyPlayerInstance`).

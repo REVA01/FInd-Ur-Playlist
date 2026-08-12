@@ -1165,7 +1165,7 @@ export const playlists: Playlist[] = [
       "title": "Aankh Marey",
       "artist": "PARTY",
       "artwork": "/image/artwork/gym-1.jpg",
-      "audio": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Aankh%20Marey%20(From%20_Simmba_)_spotdown.org.mp3",
+      "audio": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Aankh%20Marey%20(From%20_Simmba_)_spotdown.org.mp3",
       "duration": "4:00"
     },
     "tracks": [
@@ -1174,7 +1174,7 @@ export const playlists: Playlist[] = [
         "title": "Aankh Marey",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Aankh%20Marey%20(From%20_Simmba_)_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Aankh%20Marey%20(From%20_Simmba_)_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-1.jpg"
       },
       {
@@ -1182,7 +1182,7 @@ export const playlists: Playlist[] = [
         "title": "Ainvayi Ainvayi",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Ainvayi%20Ainvayi_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Ainvayi%20Ainvayi_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-2.jpg"
       },
       {
@@ -1190,7 +1190,7 @@ export const playlists: Playlist[] = [
         "title": "Baaki Baatein Peene Baad (Shots) (feat. Badshah)",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Baaki%20Baatein%20Peene%20Baad%20(Shots)%20(feat.%20Badshah)_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Baaki%20Baatein%20Peene%20Baad%20(Shots)%20(feat.%20Badshah)_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-3.jpg"
       },
       {
@@ -1198,7 +1198,7 @@ export const playlists: Playlist[] = [
         "title": "Baby Doll",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Baby%20Doll_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Baby%20Doll_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-4.jpg"
       },
       {
@@ -1206,7 +1206,7 @@ export const playlists: Playlist[] = [
         "title": "Badtameez Dil",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Badtameez%20Dil_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Badtameez%20Dil_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-5.jpg"
       },
       {
@@ -1214,7 +1214,7 @@ export const playlists: Playlist[] = [
         "title": "Bom Diggy Diggy",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Bom%20Diggy%20Diggy_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Bom%20Diggy%20Diggy_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-6.jpg"
       },
       {
@@ -1222,7 +1222,7 @@ export const playlists: Playlist[] = [
         "title": "Buzz (feat. Badshah)",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Buzz%20(feat.%20Badshah)_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Buzz%20(feat.%20Badshah)_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-7.jpg"
       },
       {
@@ -1230,7 +1230,7 @@ export const playlists: Playlist[] = [
         "title": "Chammak Challo",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Chammak%20Challo_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Chammak%20Challo_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-8.jpg"
       },
       {
@@ -1238,7 +1238,7 @@ export const playlists: Playlist[] = [
         "title": "Chhote Chhote Peg",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Chhote%20Chhote%20Peg_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Chhote%20Chhote%20Peg_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-9.jpg"
       },
       {
@@ -1246,7 +1246,7 @@ export const playlists: Playlist[] = [
         "title": "Chikni Chameli",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Chikni%20Chameli_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Chikni%20Chameli_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-10.jpg"
       },
       {
@@ -1254,7 +1254,7 @@ export const playlists: Playlist[] = [
         "title": "Chogada",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Chogada_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Chogada_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-11.jpg"
       },
       {
@@ -1262,7 +1262,7 @@ export const playlists: Playlist[] = [
         "title": "Coca Cola",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Coca%20Cola%20(From%20_Luka%20Chuppi_)_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Coca%20Cola%20(From%20_Luka%20Chuppi_)_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-12.jpg"
       },
       {
@@ -1270,7 +1270,7 @@ export const playlists: Playlist[] = [
         "title": "Dangal",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Dangal_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Dangal_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-13.jpg"
       },
       {
@@ -1278,7 +1278,7 @@ export const playlists: Playlist[] = [
         "title": "Dhurandhar - Title Track",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Dhurandhar%20-%20Title%20Track%20(From%20_Dhurandhar_)_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Dhurandhar%20-%20Title%20Track%20(From%20_Dhurandhar_)_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-14.jpg"
       },
       {
@@ -1286,7 +1286,7 @@ export const playlists: Playlist[] = [
         "title": "Dhurandhar The Revenge - Aari Aari",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Dhurandhar%20The%20Revenge%20-%20Aari%20Aari%20(From%20_Dhurandhar%20The%20Revenge_)_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Dhurandhar%20The%20Revenge%20-%20Aari%20Aari%20(From%20_Dhurandhar%20The%20Revenge_)_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-15.jpg"
       },
       {
@@ -1294,7 +1294,7 @@ export const playlists: Playlist[] = [
         "title": "Dil Chori",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Dil%20Chori_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Dil%20Chori_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-16.jpg"
       },
       {
@@ -1302,7 +1302,7 @@ export const playlists: Playlist[] = [
         "title": "Do Numbari - From “Mirzapur The Movie”",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Do%20Numbari%20-%20From%20%E2%80%9CMirzapur%20The%20Movie%E2%80%9D_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Do%20Numbari%20-%20From%20%E2%80%9CMirzapur%20The%20Movie%E2%80%9D_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-17.jpg"
       },
       {
@@ -1310,7 +1310,7 @@ export const playlists: Playlist[] = [
         "title": "Dus Bahane 2.0  (feat. K.K., Shaan, Tulsi Kumar)",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Dus%20Bahane%202.0%20(From%20_Baaghi%203_)%20(feat.%20K.K.%2C%20Shaan%2C%20Tulsi%20Kumar)_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Dus%20Bahane%202.0%20(From%20_Baaghi%203_)%20(feat.%20K.K.%2C%20Shaan%2C%20Tulsi%20Kumar)_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-18.jpg"
       },
       {
@@ -1318,7 +1318,7 @@ export const playlists: Playlist[] = [
         "title": "Gallan Goodiyaan",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Gallan%20Goodiyaan_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Gallan%20Goodiyaan_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-19.jpg"
       },
       {
@@ -1326,7 +1326,7 @@ export const playlists: Playlist[] = [
         "title": "Garmi  (feat. Varun Dhawan)",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Garmi%20(From%20_Street%20Dancer%203D_)%20(feat.%20Varun%20Dhawan)_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Garmi%20(From%20_Street%20Dancer%203D_)%20(feat.%20Varun%20Dhawan)_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-20.jpg"
       },
       {
@@ -1334,7 +1334,7 @@ export const playlists: Playlist[] = [
         "title": "Genda Phool (feat. Payal Dev)",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Genda%20Phool%20(feat.%20Payal%20Dev)_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Genda%20Phool%20(feat.%20Payal%20Dev)_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-21.jpg"
       },
       {
@@ -1342,7 +1342,7 @@ export const playlists: Playlist[] = [
         "title": "Ghungroo",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Ghungroo%20(From%20_War_)_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Ghungroo%20(From%20_War_)_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-22.jpg"
       },
       {
@@ -1350,7 +1350,7 @@ export const playlists: Playlist[] = [
         "title": "Hauli Hauli",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Hauli%20Hauli%20(From%20_De%20De%20Pyaar%20De_)_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Hauli%20Hauli%20(From%20_De%20De%20Pyaar%20De_)_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-23.jpg"
       },
       {
@@ -1358,7 +1358,7 @@ export const playlists: Playlist[] = [
         "title": "Heer Aasmani",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Heer%20Aasmani%20(From%20_Fighter_)_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Heer%20Aasmani%20(From%20_Fighter_)_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-24.jpg"
       },
       {
@@ -1366,7 +1366,7 @@ export const playlists: Playlist[] = [
         "title": "Humraah",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Humraah%20(From%20_Malang%20-%20Unleash%20The%20Madness_)_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Humraah%20(From%20_Malang%20-%20Unleash%20The%20Madness_)_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-25.jpg"
       },
       {
@@ -1374,7 +1374,7 @@ export const playlists: Playlist[] = [
         "title": "Husnn Hai Suhaana New",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Husnn%20Hai%20Suhaana%20New%20(from%20_Coolie%20No.%201_)_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Husnn%20Hai%20Suhaana%20New%20(from%20_Coolie%20No.%201_)_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-26.jpg"
       },
       {
@@ -1382,7 +1382,7 @@ export const playlists: Playlist[] = [
         "title": "Illegal Weapon 2.0",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Illegal%20Weapon%202.0%20(From%20_Street%20Dancer%203D_)_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Illegal%20Weapon%202.0%20(From%20_Street%20Dancer%203D_)_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-27.jpg"
       },
       {
@@ -1390,7 +1390,7 @@ export const playlists: Playlist[] = [
         "title": "Jab Koi Baat - Recreated",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Jab%20Koi%20Baat%20-%20Recreated_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Jab%20Koi%20Baat%20-%20Recreated_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-28.jpg"
       },
       {
@@ -1398,7 +1398,7 @@ export const playlists: Playlist[] = [
         "title": "Kar Gayi Chull",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Kar%20Gayi%20Chull_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Kar%20Gayi%20Chull_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-29.jpg"
       },
       {
@@ -1406,7 +1406,7 @@ export const playlists: Playlist[] = [
         "title": "Khalibali",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Khalibali_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Khalibali_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-30.jpg"
       },
       {
@@ -1414,7 +1414,7 @@ export const playlists: Playlist[] = [
         "title": "Kukkad",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Kukkad_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Kukkad_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-31.jpg"
       },
       {
@@ -1422,7 +1422,7 @@ export const playlists: Playlist[] = [
         "title": "Lakshya",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Lakshya_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Lakshya_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-32.jpg"
       },
       {
@@ -1430,7 +1430,7 @@ export const playlists: Playlist[] = [
         "title": "Lat Lag Gayee",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Lat%20Lag%20Gayee_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Lat%20Lag%20Gayee_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-33.jpg"
       },
       {
@@ -1438,7 +1438,7 @@ export const playlists: Playlist[] = [
         "title": "Malang (Title Track) [From  Malang - Unleash The Madness ]",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Malang%20(Title%20Track)%20%5BFrom%20_Malang%20-%20Unleash%20The%20Madness_%5D_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Malang%20(Title%20Track)%20%5BFrom%20_Malang%20-%20Unleash%20The%20Madness_%5D_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-34.jpg"
       },
       {
@@ -1446,7 +1446,7 @@ export const playlists: Playlist[] = [
         "title": "Mauja Hi Mauja",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Mauja%20Hi%20Mauja_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Mauja%20Hi%20Mauja_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-35.jpg"
       },
       {
@@ -1454,7 +1454,7 @@ export const playlists: Playlist[] = [
         "title": "Naal Nachna",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Naal%20Nachna_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Naal%20Nachna_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-36.jpg"
       },
       {
@@ -1462,7 +1462,7 @@ export const playlists: Playlist[] = [
         "title": "O Gujariya",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/O%20Gujariya_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/O%20Gujariya_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-37.jpg"
       },
       {
@@ -1470,7 +1470,7 @@ export const playlists: Playlist[] = [
         "title": "O Mere Balam",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/O%20Mere%20Balam_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/O%20Mere%20Balam_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-38.jpg"
       },
       {
@@ -1478,7 +1478,7 @@ export const playlists: Playlist[] = [
         "title": "O Saki Saki",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/O%20Saki%20Saki%20(From%20_Batla%20House_)_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/O%20Saki%20Saki%20(From%20_Batla%20House_)_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-39.jpg"
       },
       {
@@ -1486,7 +1486,7 @@ export const playlists: Playlist[] = [
         "title": "Party All Night",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Party%20All%20Night_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Party%20All%20Night_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-40.jpg"
       },
       {
@@ -1494,7 +1494,7 @@ export const playlists: Playlist[] = [
         "title": "Proper Patola",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Proper%20Patola_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Proper%20Patola_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-41.jpg"
       },
       {
@@ -1502,7 +1502,7 @@ export const playlists: Playlist[] = [
         "title": "Run Down The City - Monica",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Run%20Down%20The%20City%20-%20Monica_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Run%20Down%20The%20City%20-%20Monica_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-42.jpg"
       },
       {
@@ -1510,7 +1510,7 @@ export const playlists: Playlist[] = [
         "title": "She Move It Like",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/She%20Move%20It%20Like_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/She%20Move%20It%20Like_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-43.jpg"
       },
       {
@@ -1518,7 +1518,7 @@ export const playlists: Playlist[] = [
         "title": "Sooraj Dooba Hain",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Sooraj%20Dooba%20Hain_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Sooraj%20Dooba%20Hain_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-44.jpg"
       },
       {
@@ -1526,7 +1526,7 @@ export const playlists: Playlist[] = [
         "title": "Sultan - Workout Remix",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Sultan%20-%20Workout%20Remix_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Sultan%20-%20Workout%20Remix_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-45.jpg"
       },
       {
@@ -1534,7 +1534,7 @@ export const playlists: Playlist[] = [
         "title": "Tabaahi",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Tabaahi%20-%20From%20_Toxic__spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Tabaahi%20-%20From%20_Toxic__spotdown.org.mp3",
         "artwork": "/image/artwork/gym-46.jpg"
       },
       {
@@ -1542,7 +1542,7 @@ export const playlists: Playlist[] = [
         "title": "The Humma Song",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/The%20Humma%20Song_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/The%20Humma%20Song_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-47.jpg"
       },
       {
@@ -1550,7 +1550,7 @@ export const playlists: Playlist[] = [
         "title": "Vaari Jaavan",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Vaari%20Jaavan%20(From%20_Dhurandhar%20The%20Revenge_)_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Vaari%20Jaavan%20(From%20_Dhurandhar%20The%20Revenge_)_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-48.jpg"
       },
       {
@@ -1558,7 +1558,7 @@ export const playlists: Playlist[] = [
         "title": "Yaar Naa Miley",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Yaar%20Naa%20Miley_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Yaar%20Naa%20Miley_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-49.jpg"
       },
       {
@@ -1566,7 +1566,7 @@ export const playlists: Playlist[] = [
         "title": "Zinda",
         "artist": "PARTY",
         "duration": "4:00",
-        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/PARTY/Zinda_spotdown.org.mp3",
+        "audioSrc": "https://pub-3a88fa4a48af4a8e8f53bd33d3b5cedd.r2.dev/Party/Zinda_spotdown.org.mp3",
         "artwork": "/image/artwork/gym-50.jpg"
       }
     ]
