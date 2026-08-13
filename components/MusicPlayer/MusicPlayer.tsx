@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
@@ -51,7 +52,10 @@ export default function MusicPlayer({ currentTrack, playlistId }: MusicPlayerPro
 
   // Reset track index when active playlist changes
   useEffect(() => {
-    setTrackIndex(0);
+    const timer = setTimeout(() => {
+      setTrackIndex(0);
+    }, 0);
+    return () => clearTimeout(timer);
   }, [playlistId]);
 
   // Determine current active track
@@ -157,7 +161,15 @@ export default function MusicPlayer({ currentTrack, playlistId }: MusicPlayerPro
 
   // Smooth artwork fade transition and src updates when track changes
   useEffect(() => {
-    setImgError(false);
+    const timer = setTimeout(() => {
+      setImgError(false);
+      if (!isSpotifyActive) {
+        setProgress(0);
+        setCurrentTime(0);
+        setDuration(0);
+      }
+    }, 0);
+
     if (coverRef.current) {
       gsap.fromTo(
         coverRef.current,
@@ -166,26 +178,19 @@ export default function MusicPlayer({ currentTrack, playlistId }: MusicPlayerPro
       );
     }
 
-    if (!isSpotifyActive) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setProgress(0);
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setCurrentTime(0);
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setDuration(0);
-
-      if (audioRef.current) {
-        if (activeAudioUrl) {
-          audioRef.current.src = activeAudioUrl;
-          if (isPlaying) {
-            audioRef.current.play().catch(() => setIsPlaying(false));
-          }
-        } else {
-          audioRef.current.removeAttribute("src");
+    if (!isSpotifyActive && audioRef.current) {
+      if (activeAudioUrl) {
+        audioRef.current.src = activeAudioUrl;
+        if (isPlaying) {
+          audioRef.current.play().catch(() => setIsPlaying(false));
         }
+      } else {
+        audioRef.current.removeAttribute("src");
       }
     }
-  }, [displayArtwork, activeAudioUrl, displayTitle, isSpotifyActive]);
+
+    return () => clearTimeout(timer);
+  }, [displayArtwork, activeAudioUrl, displayTitle, isSpotifyActive, isPlaying]);
 
   const togglePlay = useCallback((e: React.MouseEvent) => {
     e.stopPropagation();
@@ -293,18 +298,24 @@ export default function MusicPlayer({ currentTrack, playlistId }: MusicPlayerPro
   return (
     <div
       ref={playerRef}
-      className="fixed bottom-[72px] left-1/2 -translate-x-1/2 z-[100] w-full max-w-[calc(100vw-32px)] md:max-w-[calc(100vw-48px)] lg:max-w-[650px] h-[120px] py-[15px] rounded-[100px] border shadow-[0_8px_30px_rgba(0,0,0,0.25)] flex items-center justify-between gap-[18px] select-none overflow-visible"
+      className="music-player-box fixed bottom-[72px] left-1/2 -translate-x-1/2 z-[100] w-full max-w-[calc(100vw-32px)] md:max-w-[calc(100vw-48px)] lg:max-w-[650px] h-[96px] md:h-[120px] rounded-[100px] border shadow-[0_8px_30px_rgba(0,0,0,0.25)] flex items-center justify-between gap-3 md:gap-[18px] select-none overflow-visible"
       style={{
         backgroundColor: "rgba(25, 25, 25, 0.45)",
         backdropFilter: "blur(18px) saturate(130%)",
         WebkitBackdropFilter: "blur(18px) saturate(130%)",
         borderColor: "rgba(255, 255, 255, 0.18)",
         opacity: 1,
-        paddingLeft: "15px",
-        paddingRight: "20px",
       }}
     >
       <style>{`
+        .music-player-box {
+          padding: 12px !important;
+        }
+        @media (min-width: 768px) {
+          .music-player-box {
+            padding: 15px !important;
+          }
+        }
         @keyframes music-record-spin {
           from { transform: rotate(0deg); }
           to { transform: rotate(360deg); }
@@ -316,9 +327,9 @@ export default function MusicPlayer({ currentTrack, playlistId }: MusicPlayerPro
 
       <audio ref={audioRef} preload="none" />
 
-      {/* Album Artwork (96px x 96px) */}
+      {/* Album Artwork (76px on mobile / 96px on desktop) */}
       <div
-        className="relative shrink-0 w-[96px] h-[96px] rounded-full overflow-hidden border shadow-md flex items-center justify-center bg-black/40"
+        className="relative shrink-0 w-[76px] h-[76px] md:w-[96px] md:h-[96px] rounded-full overflow-hidden border shadow-md flex items-center justify-center bg-black/40"
         style={{ borderColor: "rgba(255, 255, 255, 0.25)" }}
       >
         <img
@@ -334,17 +345,16 @@ export default function MusicPlayer({ currentTrack, playlistId }: MusicPlayerPro
       </div>
 
       {/* Track Info, Progress Bar, & Time display stacked */}
-      <div className="flex-1 min-w-0 flex flex-col justify-center gap-1.5">
+      <div className="flex-1 min-w-0 flex flex-col justify-center gap-1 md:gap-1.5">
         <div className="min-w-0 leading-tight">
           <p
-            className="font-body font-bold truncate tracking-tight text-white"
-            style={{ fontSize: "17px" }}
+            className="font-body font-bold truncate tracking-tight text-white text-[15px] md:text-[17px]"
           >
             {displayTitle}
           </p>
           <p
-            className="font-body truncate font-medium mt-0.5"
-            style={{ color: "rgba(255, 255, 255, 0.75)", fontSize: "13.5px" }}
+            className="font-body truncate font-medium mt-0.5 text-[12px] md:text-[13.5px]"
+            style={{ color: "rgba(255, 255, 255, 0.75)" }}
           >
             {displayArtist}
           </p>
@@ -353,13 +363,13 @@ export default function MusicPlayer({ currentTrack, playlistId }: MusicPlayerPro
         {/* Progress Bar Container */}
         <div
           ref={progressBarRef}
-          className="relative w-full h-[8px] -my-[2.25px] flex items-center cursor-pointer group mt-0.5 touch-none"
+          className="relative w-full h-[8px] -my-[2px] md:-my-[2.25px] flex items-center cursor-pointer group mt-0.5 touch-none"
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
         >
           <div
-            className="w-full h-[3.5px] rounded-full"
+            className="w-full h-[3px] md:h-[3.5px] rounded-full"
             style={{ backgroundColor: "rgba(255, 255, 255, 0.3)" }}
           >
             <div
@@ -372,8 +382,8 @@ export default function MusicPlayer({ currentTrack, playlistId }: MusicPlayerPro
         {/* Time Display */}
         <div className="leading-none mt-0.5">
           <span
-            className="font-body font-mono tracking-tight"
-            style={{ color: "rgba(255, 255, 255, 0.85)", fontSize: "11.5px" }}
+            className="font-body font-mono tracking-tight text-[10.5px] md:text-[11.5px]"
+            style={{ color: "rgba(255, 255, 255, 0.85)" }}
           >
             {currentTimeStr} / {totalTimeStr}
           </span>
@@ -381,14 +391,14 @@ export default function MusicPlayer({ currentTrack, playlistId }: MusicPlayerPro
       </div>
 
       {/* Controls (Order: Prev -> Play -> Next) */}
-      <div className="flex items-center gap-[14px] shrink-0 pl-1">
+      <div className="flex items-center gap-2.5 md:gap-[14px] shrink-0 pl-1">
         {/* Previous */}
         <button
-          className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-white/10 transition-all cursor-pointer text-white/80 hover:text-white"
+          className="w-6.5 h-6.5 md:w-7 md:h-7 flex items-center justify-center rounded-full hover:bg-white/10 transition-all cursor-pointer text-white/80 hover:text-white"
           aria-label="Previous"
           onClick={handlePrevTrack}
         >
-          <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+          <svg className="w-3.5 h-3.5 md:w-4 md:h-4 fill-current" viewBox="0 0 24 24">
             <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
           </svg>
         </button>
@@ -396,16 +406,16 @@ export default function MusicPlayer({ currentTrack, playlistId }: MusicPlayerPro
         {/* Play/Pause Button */}
         <button
           onClick={togglePlay}
-          className="w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:scale-105 transition-transform cursor-pointer shrink-0"
+          className="w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center shadow-lg hover:scale-105 transition-transform cursor-pointer shrink-0"
           style={{ backgroundColor: "#FFFFFF", color: "#000000" }}
           aria-label={activeIsPlaying ? "Pause" : "Play"}
         >
           {activeIsPlaying ? (
-            <svg className="w-5.5 h-5.5 fill-current" viewBox="0 0 24 24">
+            <svg className="w-4.5 h-4.5 md:w-5.5 md:h-5.5 fill-current" viewBox="0 0 24 24">
               <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
             </svg>
           ) : (
-            <svg className="w-5.5 h-5.5 fill-current" viewBox="0 0 24 24">
+            <svg className="w-4.5 h-4.5 md:w-5.5 md:h-5.5 fill-current" viewBox="0 0 24 24">
               <path d="M8 5v14l11-7z" />
             </svg>
           )}
@@ -413,18 +423,18 @@ export default function MusicPlayer({ currentTrack, playlistId }: MusicPlayerPro
 
         {/* Next */}
         <button
-          className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-white/10 transition-all cursor-pointer text-white/80 hover:text-white"
+          className="w-6.5 h-6.5 md:w-7 md:h-7 flex items-center justify-center rounded-full hover:bg-white/10 transition-all cursor-pointer text-white/80 hover:text-white"
           aria-label="Next"
           onClick={handleNextTrack}
         >
-          <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+          <svg className="w-3.5 h-3.5 md:w-4 md:h-4 fill-current" viewBox="0 0 24 24">
             <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
           </svg>
         </button>
       </div>
 
       {/* Volume Control (Origin UI Component on Left Side - Transparent & Compact) */}
-      <div className="absolute -top-[80px] left-4 md:top-1/2 md:-translate-y-1/2 md:left-[-230px] z-50">
+      <div className="absolute -top-[60px] left-4 md:top-1/2 md:-translate-y-1/2 md:left-[-230px] z-50">
         <div className="space-y-1.5 w-[180px] md:w-[200px]">
           <div className="flex items-center justify-between gap-2">
             <Label className="leading-6 text-white font-medium text-sm">Volume</Label>
@@ -449,7 +459,7 @@ export default function MusicPlayer({ currentTrack, playlistId }: MusicPlayerPro
 
       {/* Horn Button for Bus Driver */}
       {playlistId === "bus-driver" && (
-        <div ref={hornRef} className="absolute -top-[70px] right-4 md:top-1/2 md:-translate-y-1/2 md:right-[-80px]">
+        <div ref={hornRef} className="absolute -top-[60px] right-4 md:top-1/2 md:-translate-y-1/2 md:right-[-80px]">
           <button
             onClick={(e) => {
               e.stopPropagation();

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useState, useEffect, useCallback } from 'react';
 import { useSession } from 'next-auth/react';
 
@@ -10,8 +11,9 @@ export function useSpotifyPlayer() {
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(0);
 
+  const token = (session as any)?.accessToken;
+
   useEffect(() => {
-    const token = (session as any)?.accessToken;
     if (!token) return;
 
     const setupPlayer = () => {
@@ -87,7 +89,7 @@ export function useSpotifyPlayer() {
         player.disconnect();
       }
     };
-  }, [(session as any)?.accessToken]);
+  }, [token, player]);
 
   const togglePlay = useCallback(() => {
     if (player) {

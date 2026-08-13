@@ -20,7 +20,7 @@ export default function HomePage() {
   }, []);
 
   return (
-    <main className="relative min-h-screen overflow-hidden flex flex-col justify-between">
+    <main className="fixed inset-0 h-full w-full overflow-hidden flex flex-col justify-between select-none touch-none">
       {/* Ambient Background Artwork */}
       <AmbientBackground
         activeImage={activePlaylist ? activePlaylist.background || activePlaylist.image : null}
@@ -31,7 +31,7 @@ export default function HomePage() {
       <Navigation />
 
       {/* Main Content Area - Open Center with Surrounded Playlists */}
-      <div className="relative z-10 flex-1 flex items-center justify-center px-4 md:px-8 py-24">
+      <div className="relative z-10 flex-1 flex items-center justify-center px-4 md:px-8 py-12 md:py-24">
         <div className="w-full max-w-[1500px]">
           <PlaylistSelector
             activePlaylistId={activePlaylistId}

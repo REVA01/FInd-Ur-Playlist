@@ -25,27 +25,33 @@ export default function PlaylistSelector({
     if (logoRef.current) {
       gsap.fromTo(
         logoRef.current,
-        { scale: 0, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 1.2, ease: "back.out(1.2)", delay: 0.1 }
+        { scale: 0.85, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.7, ease: "power3.out" }
       );
     }
-  }, []);
+  }, [activePlaylistId]);
 
   return (
     <div className="relative z-10 w-full px-6 md:px-10 lg:px-16 min-h-[350px] md:min-h-[450px] flex flex-col justify-center">
-      {/* Centered Hero Logo/Title Area (Moved 80px higher on mobile) */}
-      <div ref={logoRef} className="absolute left-1/2 top-[calc(18%-160px)] md:top-[calc(18%-80px)] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center text-center pointer-events-none select-none z-0 w-full px-4">
-        {activePlaylist.logo ? (
-          <img
-            src={activePlaylist.logo}
-            alt={activePlaylist.title}
-            className="max-w-[280px] sm:max-w-[360px] md:max-w-[480px] lg:max-w-[560px] h-auto object-contain mix-blend-screen opacity-100 drop-shadow-[0_8px_24px_rgba(0,0,0,0.9)] transition-all duration-700 ease-out"
-          />
-        ) : (
-          <h1 className="text-white font-display font-extrabold uppercase tracking-widest text-3xl sm:text-5xl md:text-6xl lg:text-7xl opacity-100 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)] transition-all duration-700 ease-out">
-            {activePlaylist.title}
-          </h1>
-        )}
+      {/* Centered Hero Logo/Title Area (Positioned High) */}
+      <div className="absolute left-1/2 top-[-170px] sm:top-[-190px] md:top-[-190px] -translate-x-1/2 z-0 w-full flex justify-center pointer-events-none select-none px-4">
+        <div
+          ref={logoRef}
+          key={activePlaylist.id}
+          className="flex flex-col items-center justify-center text-center"
+        >
+          {activePlaylist.logo ? (
+            <img
+              src={activePlaylist.logo}
+              alt={activePlaylist.title}
+              className="max-w-[280px] sm:max-w-[360px] md:max-w-[480px] lg:max-w-[560px] h-auto object-contain mix-blend-screen opacity-100 drop-shadow-[0_8px_24px_rgba(0,0,0,0.9)] transition-all duration-700 ease-out"
+            />
+          ) : (
+            <h1 className="text-white font-display font-extrabold uppercase tracking-widest text-3xl sm:text-5xl md:text-6xl lg:text-7xl opacity-100 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)] transition-all duration-700 ease-out">
+              {activePlaylist.title}
+            </h1>
+          )}
+        </div>
       </div>
 
       {/* Desktop Layout: Two asymmetric columns flanking the page (with side padding so text doesn't touch screen edges) */}

@@ -10,15 +10,18 @@ export default function Navigation() {
   const [showSeparator, setShowSeparator] = useState(true);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMounted(true);
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setNow(new Date());
+    const timer = setTimeout(() => {
+      setMounted(true);
+      setNow(new Date());
+    }, 0);
     const interval = setInterval(() => {
       setNow(new Date());
       setShowSeparator((prev) => !prev);
     }, 1000);
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(timer);
+      clearInterval(interval);
+    };
   }, []);
 
   useEffect(() => {
