@@ -159,6 +159,100 @@ export default function MusicPlayer({ currentTrack, playlistId }: MusicPlayerPro
     }
   }, [playlistId]);
 
+  // MediaSession API integration for Earphones / Bluetooth Headsets & OS Control Center
+  useEffect(() => {
+    if (typeof window !== "undefined" && "mediaSession" in navigator) {
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: displayTitle,
+          artist: displayArtist,
+          album: activePlaylist?.title || "Find Your Playlist",
+          artwork: displayArtwork ? [{ src: displayArtwork, sizes: "512x512", type: "image/jpeg" }] : [],
+        });
+
+        navigator.mediaSession.setActionHandler("play", () => {
+          if (isSpotifyActive) {
+            spotify.togglePlay();
+          } else if (audioRef.current && activeAudioUrl) {
+            audioRef.current.play().then(() => setIsPlaying(true)).catch(console.error);
+          }
+        });
+
+        navigator.mediaSession.setActionHandler("pause", () => {
+          if (isSpotifyActive) {
+            spotify.togglePlay();
+          } else if (audioRef.current) {
+            audioRef.current.pause();
+            setIsPlaying(false);
+          }
+        });
+
+        navigator.mediaSession.setActionHandler("previoustrack", () => {
+          if (isSpotifyActive) {
+            spotify.previousTrack();
+          } else if (tracksList.length > 0) {
+            setTrackIndex((prev) => (prev - 1 + tracksList.length) % tracksList.length);
+            setIsPlaying(true);
+          }
+        });
+
+        navigator.mediaSession.setActionHandler("nexttrack", () => {
+          if (isSpotifyActive) {
+            spotify.nextTrack();
+          } else if (tracksList.length > 0) {
+            setTrackIndex((prev) => (prev + 1) % tracksList.length);
+            setIsPlaying(true);
+          }
+        });
+      } catch (err) {
+        console.error("MediaSession error:", err);
+      }
+    }
+  }, [displayTitle, displayArtist, displayArtwork, activeAudioUrl, isSpotifyActive, spotify, tracksList.length, activePlaylist]);
+
+  // Keyboard Shortcuts (Space: Play/Pause, Right/Left Arrows: Next/Previous track)
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement;
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) {
+        return;
+      }
+
+      if (e.code === "Space" || e.key === " ") {
+        e.preventDefault();
+        if (isSpotifyActive) {
+          spotify.togglePlay();
+        } else if (audioRef.current && activeAudioUrl) {
+          if (audioRef.current.paused) {
+            audioRef.current.play().then(() => setIsPlaying(true)).catch(console.error);
+          } else {
+            audioRef.current.pause();
+            setIsPlaying(false);
+          }
+        }
+      } else if (e.code === "ArrowRight" || e.key === "MediaTrackNext") {
+        e.preventDefault();
+        if (isSpotifyActive) {
+          spotify.nextTrack();
+        } else if (tracksList.length > 0) {
+          setTrackIndex((prev) => (prev + 1) % tracksList.length);
+          setIsPlaying(true);
+        }
+      } else if (e.code === "ArrowLeft" || e.key === "MediaTrackPrevious") {
+        e.preventDefault();
+        if (isSpotifyActive) {
+          spotify.previousTrack();
+        } else if (tracksList.length > 0) {
+          setTrackIndex((prev) => (prev - 1 + tracksList.length) % tracksList.length);
+          setIsPlaying(true);
+        }
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [activeAudioUrl, isSpotifyActive, spotify, tracksList.length]);
+
   // Smooth artwork fade transition and src updates when track changes
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -180,9 +274,12 @@ export default function MusicPlayer({ currentTrack, playlistId }: MusicPlayerPro
 
     if (!isSpotifyActive && audioRef.current) {
       if (activeAudioUrl) {
-        audioRef.current.src = activeAudioUrl;
-        if (isPlaying) {
-          audioRef.current.play().catch(() => setIsPlaying(false));
+        if (audioRef.current.src !== activeAudioUrl) {
+          audioRef.current.src = activeAudioUrl;
+          audioRef.current.load();
+          if (isPlaying) {
+            audioRef.current.play().catch(() => setIsPlaying(false));
+          }
         }
       } else {
         audioRef.current.removeAttribute("src");
@@ -190,7 +287,7 @@ export default function MusicPlayer({ currentTrack, playlistId }: MusicPlayerPro
     }
 
     return () => clearTimeout(timer);
-  }, [displayArtwork, activeAudioUrl, displayTitle, isSpotifyActive, isPlaying]);
+  }, [displayArtwork, activeAudioUrl, displayTitle, isSpotifyActive]);
 
   const togglePlay = useCallback((e: React.MouseEvent) => {
     e.stopPropagation();
@@ -205,17 +302,22 @@ export default function MusicPlayer({ currentTrack, playlistId }: MusicPlayerPro
       return;
     }
 
-    setIsPlaying((prev) => {
-      const nextState = !prev;
-      if (audioRef.current && activeAudioUrl) {
-        if (nextState) {
-          audioRef.current.play().catch(() => setIsPlaying(false));
-        } else {
-          audioRef.current.pause();
+    if (audioRef.current && activeAudioUrl) {
+      const audio = audioRef.current;
+      if (audio.paused) {
+        if (audio.src !== activeAudioUrl) {
+          audio.src = activeAudioUrl;
+          audio.load();
         }
+        audio.play().then(() => setIsPlaying(true)).catch((err) => {
+          console.error("Playback failed:", err);
+          setIsPlaying(false);
+        });
+      } else {
+        audio.pause();
+        setIsPlaying(false);
       }
-      return nextState;
-    });
+    }
   }, [activeAudioUrl, isSpotifyActive, spotify, activePlaylist]);
 
   const handleNextTrack = useCallback((e: React.MouseEvent) => {
@@ -325,7 +427,7 @@ export default function MusicPlayer({ currentTrack, playlistId }: MusicPlayerPro
         }
       `}</style>
 
-      <audio ref={audioRef} preload="none" />
+      <audio ref={audioRef} preload="auto" />
 
       {/* Album Artwork (76px on mobile / 96px on desktop) */}
       <div

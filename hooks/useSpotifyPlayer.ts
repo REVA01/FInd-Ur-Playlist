@@ -89,7 +89,7 @@ export function useSpotifyPlayer() {
         player.disconnect();
       }
     };
-  }, [token, player]);
+  }, [token]);
 
   const togglePlay = useCallback(() => {
     if (player) {
